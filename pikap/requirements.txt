@@ -1,0 +1,4 @@
+# dependensi khusus pikap/ (prototipe hook) - pipeline Persib pakai requirements.txt root
+cairocffi>=1.7
+numpy>=1.26
+edge-tts>=7.4

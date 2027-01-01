@@ -1,0 +1,61 @@
+{
+ "total": 4.5,
+ "total_frames": 135,
+ "line1": {
+  "text": "Pikap bak terbuka ini",
+  "size": 52,
+  "y": 152,
+  "words": [
+   {
+    "w": "Pikap",
+    "t": 0.13
+   },
+   {
+    "w": "bak",
+    "t": 0.455
+   },
+   {
+    "w": "terbuka",
+    "t": 0.597
+   },
+   {
+    "w": "ini",
+    "t": 0.963
+   }
+  ]
+ },
+ "badge": {
+  "text": "DARI KODE?",
+  "y": 246,
+  "t": 1.523,
+  "fill": [
+   0.949,
+   0.78,
+   0.267
+  ]
+ },
+ "line2": {
+  "text": "bukan difoto, bukan direkam.",
+  "size": 40,
+  "y": 338,
+  "words": [
+   {
+    "w": "Bukan",
+    "t": 2.377
+   },
+   {
+    "w": "difoto,",
+    "t": 2.685
+   },
+   {
+    "w": "bukan",
+    "t": 3.33
+   },
+   {
+    "w": "direkam.",
+    "t": 3.655
+   }
+  ]
+ },
+ "note": "waktu kata = fallback; kalau vo_meta.json ada, hook.py menimpa dari situ"
+}

@@ -1,0 +1,60 @@
+{
+ "voice": "id-ID-GadisNeural",
+ "rate": "+50%",
+ "total": 4.5,
+ "chunks": {
+  "a": {
+   "t0": 0.1,
+   "dur": 1.313,
+   "file": "vo/a.wav"
+  },
+  "b": {
+   "t0": 1.493,
+   "dur": 0.763,
+   "file": "vo/b.wav"
+  },
+  "c": {
+   "t0": 2.347,
+   "dur": 1.922,
+   "file": "vo/c.wav"
+  }
+ },
+ "badge_t": 1.523,
+ "line1_words": [
+  {
+   "w": "Pikap",
+   "t": 0.13
+  },
+  {
+   "w": "bak",
+   "t": 0.455
+  },
+  {
+   "w": "terbuka",
+   "t": 0.597
+  },
+  {
+   "w": "ini",
+   "t": 0.963
+  }
+ ],
+ "line2_words": [
+  {
+   "w": "Bukan",
+   "t": 2.377
+  },
+  {
+   "w": "difoto,",
+   "t": 2.685
+  },
+  {
+   "w": "bukan",
+   "t": 3.33
+  },
+  {
+   "w": "direkam.",
+   "t": 3.655
+  }
+ ],
+ "ends": 4.268
+}

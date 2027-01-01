@@ -1,0 +1,116 @@
+name: Pikap Hook Prototype
+
+# Prototipe hook "Pikap bak terbuka ini - DARI KODE?" (segmen 1, 4.5 dtk, 9:16 720x1280 30 fps).
+# Modul baru di pikap/ - TIDAK menyentuh pipeline Persib (render.yml / render.py / scenes.py).
+# Jalankan manual: Actions -> "Pikap Hook Prototype" -> Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      with_vo:
+        description: "Regenerate VO pakai edge-tts (butuh internet ke Microsoft); false = pakai vo/*.wav yang sudah di-commit"
+        type: choice
+        options:
+          - "true"
+          - "false"
+        default: "true"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pikap-hook-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pikap-hook:
+    name: Render + verify hook
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pikap/requirements.txt
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig
+          ffmpeg -version | head -n 1
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip -q
+          pip install -q -r pikap/requirements.txt
+
+      - name: Install Montserrat ExtraBold
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/share/fonts"
+          cp pikap/fonts/Montserrat-ExtraBold.ttf "$HOME/.local/share/fonts/"
+          fc-cache -f "$HOME/.local/share/fonts"
+          fc-list : family | grep -i "Montserrat" | sort -u
+          fc-match "Montserrat ExtraBold"
+
+      - name: Regenerate VO (edge-tts)
+        if: ${{ github.event.inputs.with_vo != 'false' }}
+        continue-on-error: true
+        working-directory: pikap
+        run: |
+          set -o pipefail
+          python3 gen_vo.py 2>&1 | tee vo_gen.log || echo "::warning::gen_vo gagal - pakai vo_meta.json + vo/*.wav yang ada"
+
+      - name: Mix audio (VO + hujan + pop)
+        working-directory: pikap
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          python3 mix_hook.py out/audio.wav | tee out/mix.log
+
+      - name: Render hook video
+        working-directory: pikap
+        run: |
+          set -euo pipefail
+          time python3 hook.py video out/hook.mp4 out/audio.wav
+          ls -lh out/hook.mp4
+
+      - name: Verify (ffprobe + QA frames + kontak sheet)
+        working-directory: pikap
+        run: |
+          set -euo pipefail
+          ffprobe -v error -show_format -show_streams -of json out/hook.mp4 > out/ffprobe.json
+          ffprobe -v error \
+            -show_entries format=duration,size,bit_rate:stream=index,codec_type,codec_name,profile,width,height,pix_fmt,r_frame_rate,avg_frame_rate,nb_frames,sample_rate,channels,bit_rate \
+            -of default=noprint_wrappers=1 out/hook.mp4 | tee out/ffprobe.txt
+          DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/hook.mp4)"
+          rm -rf out/frames && mkdir -p out/frames
+          for T in 0.30 1.00 1.90 2.90 4.20; do
+            ffmpeg -y -v error -ss "$T" -i out/hook.mp4 -frames:v 1 "out/frames/f_${T}.png"
+          done
+          ffmpeg -v info -i out/hook.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume" | tee out/volume.txt || true
+          python3 hook.py sheet 0.30,1.00,1.20,1.90,2.50,2.90,3.60,4.20 out/kontak-sheet-hook.jpg
+          python3 verify.py out/hook.mp4 out/frames | tee out/verify_stdout.txt
+          echo "HOOK_DUR=$DUR" >> "$GITHUB_ENV"
+          ls -lh out out/frames
+
+      - name: Upload artifact (14 hari)
+        uses: actions/upload-artifact@v7
+        with:
+          name: pikap-hook
+          path: |
+            pikap/out/hook.mp4
+            pikap/out/audio.wav
+            pikap/out/kontak-sheet-hook.jpg
+            pikap/out/frames/
+            pikap/out/ffprobe.json
+            pikap/out/ffprobe.txt
+            pikap/out/verify.md
+            pikap/out/mix.log
+          if-no-files-found: error
+          retention-days: 14
