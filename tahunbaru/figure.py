@@ -272,14 +272,14 @@ def draw_phone(ctx, x, y, ang, glow=1.0, screen=True):
     ctx.restore()
 
 
-def draw_face(ctx, head_r, expr_name, mouth_open, t, phase, blink_on, look_x=1.5):
+def draw_face(ctx, head_r, expr_name, mouth_open, t, phase, blink, look_x=1.5):
     ex = EXPR.get(expr_name, EXPR["neutral"])
     k = head_r / 40.0
     # mata
     for i, ex_x in enumerate((7.5, 24.0)):
         ey = -3.5
-        es = ex["eye"] * (0.14 if blink_on else 1.0)
-        if es <= 0.02:
+        es = ex["eye"] * (1.0 - 0.94 * blink)
+        if ex["eye"] <= 0.02:
             # mata tertutup: lengkung senyum ^
             ctx.save()
             ctx.set_line_width(4.2 * k)
@@ -287,6 +287,16 @@ def draw_face(ctx, head_r, expr_name, mouth_open, t, phase, blink_on, look_x=1.5
             set_col(ctx, rgb("#20263A"))
             ctx.move_to((ex_x - 6.2) * k, (ey + 2.0) * k)
             ctx.curve_to((ex_x - 2.5) * k, (ey - 5.5) * k, (ex_x + 2.5) * k, (ey - 5.5) * k, (ex_x + 6.2) * k, (ey + 2.0) * k)
+            ctx.stroke()
+            ctx.restore()
+        elif es <= 0.16:
+            # kelopak menutup (kedip): garis lengkung landai
+            ctx.save()
+            ctx.set_line_width(4.0 * k)
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            set_col(ctx, rgb("#20263A"))
+            ctx.move_to((ex_x - 6.0) * k, (ey + 0.8) * k)
+            ctx.curve_to((ex_x - 2.5) * k, (ey + 3.6) * k, (ex_x + 2.5) * k, (ey + 3.6) * k, (ex_x + 6.0) * k, (ey + 0.8) * k)
             ctx.stroke()
             ctx.restore()
         else:
@@ -316,6 +326,8 @@ def draw_face(ctx, head_r, expr_name, mouth_open, t, phase, blink_on, look_x=1.5
     # mulut
     mx, my = 17.0 * k, 15.5 * k
     m = ex["mouth"]
+    if mouth_open > 0.06 and m not in ("laugh", "open", "open_wide"):
+        m = "open"          # lip-sync: mulut terbuka mengikuti VO
     ctx.save()
     ctx.translate(mx, my)
     ctx.scale(k, k)
@@ -396,25 +408,15 @@ def draw_char(ctx, who, t, pose, env, opts=None):
     hL, hR = pose["hL"], pose["hR"]
     fL, fR = pose["fL"], pose["fR"]
     expr = opts.get("expr", pose["expr"])
-    mouth_open = opts.get("mouth_open", 0.0)
+    mouth_open = opts.get("mouth", opts.get("mouth_open", 0.0))
     alpha = opts.get("alpha", 1.0)
-
-    # --- gerak prosedural ---
-    # napas
-    crouch += 1.0 * math.sin(t * 2.1 + phase)
-    if env > 0.02:
-        # bicara: tangan kanan mengayun, kepala mengangguk, badan condong
-        w = math.sin(t * 2 * math.pi * 2.9 + phase)
-        w2 = math.sin(t * 2 * math.pi * 4.3 + phase * 1.7)
-        hR = (hR[0] + 7.0 * env * w, hR[1] - 8.0 * env * (0.5 + 0.5 * w2))
-        hL = (hL[0] - 3.0 * env * w2, hL[1] - 3.0 * env * (0.5 + 0.5 * w))
-        lean += 1.6 * env * math.sin(t * 2 * math.pi * 2.1 + phase)
-        head_t += 2.8 * env * math.sin(t * 2 * math.pi * 3.4 + phase + 0.8)
-        crouch += 1.4 * env * (0.5 + 0.5 * math.sin(t * 2 * math.pi * 3.1 + phase))
-    if expr == "laugh":
-        crouch += 3.4 * abs(math.sin(t * 2 * math.pi * 3.6 + phase))
-        head_t += 4.0 * math.sin(t * 2 * math.pi * 3.6 + phase)
-        lean += 2.2 * math.sin(t * 2 * math.pi * 1.8 + phase * 0.5)
+    # semua dinamika gerak (napas, sway, langkah, lompat, lip-sync) dihitung di motion.sample()
+    breath = pose.get("breath", 0.0)
+    tilt = pose.get("tilt", 0.0)
+    blink = max(0.0, min(1.0, pose.get("blink", 0.0)))
+    dxl = pose.get("move", 0.0)
+    dyl = pose.get("dy", 0.0)
+    sway = pose.get("sway", 0.0)
 
     ctx.save()
     ctx.translate(gx, gy)
@@ -422,22 +424,28 @@ def draw_char(ctx, who, t, pose, env, opts=None):
     if alpha < 1.0:
         ctx.push_group()
 
-    # bayangan lantai datar (elips solid, 2D)
+    # bayangan lantai datar (elips solid, 2D): mengecil saat melompat, ikut bergeser
+    air = max(0.0, min(1.0, dyl / 30.0))
     ctx.save()
-    ctx.translate(0, 8)
-    ctx.scale(1.0, 0.22)
+    ctx.translate(dxl, 8)
+    ctx.scale(1.0 - 0.30 * air, 0.22 * (1.0 - 0.25 * air))
     ctx.new_sub_path(); ctx.arc(0, 0, 96, 0, 2 * math.pi)
-    set_col(ctx, rgb("#060A16"), 0.30)
+    set_col(ctx, rgb("#060A16"), 0.30 * (1.0 - 0.35 * air))
     ctx.fill()
     ctx.restore()
+
+    # seluruh badan ikut bergeser (langkah / lompat)
+    ctx.save()
+    ctx.translate(dxl, -dyl)
 
     hr = 40.0
     hip = (hipx, -132.0 + crouch)
     th = math.radians(lean)
     tv = (math.sin(th), -math.cos(th))         # arah torso (ke atas)
-    neck = (hip[0] + 138 * tv[0], hip[1] + 138 * tv[1])
-    sh = (hip[0] + 116 * tv[0], hip[1] + 116 * tv[1])
-    ha = th * 0.55 + math.radians(head_t)
+    ext = 2.0 * breath
+    neck = (hip[0] + (138 + ext) * tv[0], hip[1] + (138 + ext) * tv[1])
+    sh = (hip[0] + (116 + ext * 0.85) * tv[0], hip[1] + (116 + ext * 0.85) * tv[1])
+    ha = th * 0.55 + math.radians(head_t + tilt)
     hv = (math.sin(ha), -math.cos(ha))
     head = (neck[0] + (hr + 9) * hv[0], neck[1] + (hr + 9) * hv[1])
 
@@ -485,7 +493,7 @@ def draw_char(ctx, who, t, pose, env, opts=None):
     hx, hy = head
     # rambut belakang / ponytail Neng (di belakang kepala)
     if who == "Neng":
-        sw = math.sin(t * 2 * math.pi * 1.1 + phase) * 7 + math.sin(t * 2 * math.pi * 3.1)
+        sw = math.sin(t * 2 * math.pi * 1.1 + phase) * 7 + math.sin(t * 2 * math.pi * 3.1) + sway * 1.8
         px0, py0 = hx - 34, hy - 6
         px1, py1 = hx - 62, hy + 30 + sw * 0.4
         px2, py2 = hx - 66, hy + 64 + sw
@@ -578,10 +586,8 @@ def draw_char(ctx, who, t, pose, env, opts=None):
     ctx.save()
     ctx.translate(hx, hy)
     ctx.rotate(ha * 0.6)
-    blink_phase = (t + phase * 0.37) % 3.4
-    blink_on = blink_phase < 0.11 and opts.get("blink", True)
     look_x = 2.2 if opts.get("look", 0) >= 0 else -1.2
-    draw_face(ctx, hr, expr, mouth_open, t, phase, blink_on, look_x=look_x)
+    draw_face(ctx, hr, expr, mouth_open, t, phase, blink, look_x=look_x)
     # keringat (Acil kalau sedang mengeluh/panik)
     if opts.get("sweat", 0) > 0.02:
         sw = opts["sweat"]
@@ -604,8 +610,11 @@ def draw_char(ctx, who, t, pose, env, opts=None):
     if alpha < 1.0:
         ctx.pop_group_to_source()
         ctx.paint_with_alpha(alpha)
-    ctx.restore()
-    return {"head": (gx + dirn * hx * s, gy + hy * s), "top": gy + (hy - hr - 12) * s, "mouth": (gx + dirn * (hx + 17) * s, gy + (hy + 16) * s)}
+    ctx.restore()      # translate badan (langkah / lompat)
+    ctx.restore()      # transform utama
+    return {"head": (gx + dirn * (hx + dxl) * s, gy + (hy - dyl) * s),
+            "top": gy + (hy - dyl - hr - 12) * s,
+            "mouth": (gx + dirn * (hx + dxl + 17) * s, gy + (hy - dyl + 16) * s)}
 
 
 def draw_speech_waves(ctx, mx, my, t, color, strength=1.0):
@@ -620,3 +629,10 @@ def draw_speech_waves(ctx, mx, my, t, color, strength=1.0):
         set_col(ctx, color, a)
         ctx.new_sub_path(); ctx.arc(mx, my, r, -0.55, 0.55); ctx.stroke()
         ctx.restore()
+
+
+# --- sistem gerak v2 (lihat motion.py): easing + keyframe berlapis + langkah + lip-sync ---
+import motion as _motion  # noqa: E402
+
+build_tracks = _motion.build_tracks
+sample = _motion.sample

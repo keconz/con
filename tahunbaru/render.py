@@ -89,6 +89,10 @@ def camera_at(t, tl, wts):
             oy += math.cos(t * 83) * 5 * sh
         if t > tamat:
             z += 0.03 * seg(t, tamat, tl["total"])
+        # dorongan dolly pelan per adegan (kumulatif -> kontinu di batas adegan)
+        for sc in tl["scenes"]:
+            k = clamp((t - sc["t0"]) / max(0.1, sc["t1"] - sc["t0"]))
+            z += 0.010 * smooth(k)
     z = clamp(z, 0.98, 1.10)
     return z, fx, fy, ox, oy
 
@@ -119,7 +123,7 @@ class Renderer:
         self.vignette = overlays.build_vignette()
         self.grain = overlays.build_grain()
         self.bursts = world.make_bursts(self.tl)
-        self.cues = figure.build_cues(self.tl)
+        self.cues = figure.build_tracks(self.tl)
         self.confetti = overlays.make_confetti(95, 11, -40, W + 40, -120, 560)
         self.confetti2 = overlays.make_confetti(48, 23, -40, W + 40, -40, 430)
         self.build_s = time.time() - t0
@@ -141,7 +145,6 @@ class Renderer:
     def draw_frame(self, ctx, t):
         tl, mt, tamat = self.tl, self.mt, self.tamat
         wts = speaker_weights(t, tl)
-        envs = {w: self.env_at(w, t) for w in figure.CHARS}
         cam = camera_at(t, tl, wts)
 
         # latar
@@ -179,33 +182,24 @@ class Renderer:
         ctx.set_source_surface(self.floor, -PAD, -PAD); ctx.paint()
         anchors = {}
         order = sorted(figure.CHARS.keys(), key=lambda w: figure.CHARS[w]["x"])
-        # gambar y-sort: semua sama; urut kiri->kanan
+        poses = {}
         for who in order:
-            pose = figure.pose_at(self.cues[who], t)
+            poses[who] = figure.sample(self.cues[who], t)
+        envs = {w: poses[w]["env"] for w in order}
+        for who in order:
+            pose = poses[who]
             env = envs[who]
-            b0 = None
-            for b in tl["beats"]:
-                if b["who"] == who and b["t0"] - 0.08 <= t <= b["t1"] + 0.12:
-                    b0 = b
-            if b0 is not None:
-                flap = abs(math.sin(TWO_PI * 5.1 * (t - b0["t0"]) + figure.CHARS[who]["phase"]))
-                mouth = env * (0.22 + 0.78 * flap) if pose["expr"] not in ("laugh", "pray", "smile", "grin", "smirk", "deadpan") else 0.0
-                if pose["expr"] in ("laugh",):
-                    mouth = 0.0
-            else:
-                mouth = 0.0
-            if t >= tamat and pose["expr"] == "laugh":
-                mouth = 0.0
             sweat = 0.0
             if who == "Acil" and pose["expr"] in ("complain", "shock"):
                 sweat = 0.9
-            anchors[who] = figure.draw_char(ctx, who, t, pose, env, {"mouth_open": mouth, "sweat": sweat})
+            anchors[who] = figure.draw_char(ctx, who, t, pose, env, {"sweat": sweat})
 
         # gelombang suara dari mulut pembicara
-        for who, env in envs.items():
+        for who in order:
+            env = envs[who]
             if env > 0.08 and t < tamat:
                 mx, my = anchors[who]["mouth"]
-                d = 1 if figure.pose_at(self.cues[who], t)["dir"] > 0 else -1
+                d = 1 if poses[who]["dir"] > 0 else -1
                 figure.draw_speech_waves(ctx, mx + 20 * d * figure.CHARS[who]["s"], my, t, rgb("#FFFFFF"), strength=env * 0.9)
 
         overlays.draw_phone_popup(ctx, t, tl)
