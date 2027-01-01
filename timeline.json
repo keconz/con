@@ -1,0 +1,686 @@
+{
+ "fps": 30,
+ "W": 1080,
+ "H": 1920,
+ "total": 60.167,
+ "total_frames": 1805,
+ "segments": [
+  {
+   "kind": "intro",
+   "id": "intro",
+   "start": 0.0,
+   "end": 4.0,
+   "f_start": 0,
+   "f_end": 120
+  },
+  {
+   "kind": "beat",
+   "id": "b1",
+   "speaker": "bagus",
+   "start": 4.0,
+   "end": 12.467,
+   "vo_start": 4.35,
+   "vo_dur": 5.802041,
+   "eff_end": 5.582041,
+   "tail": 2.3,
+   "f_start": 120,
+   "f_end": 374,
+   "words": [
+    {
+     "t": 0.102166,
+     "d": 0.543458,
+     "w": "Sul"
+    },
+    {
+     "t": 0.890208,
+     "d": 0.285333,
+     "w": "liat"
+    },
+    {
+     "t": 1.175541,
+     "d": 0.298916,
+     "w": "Persib"
+    },
+    {
+     "t": 1.474458,
+     "d": 0.557083,
+     "w": "kemarin"
+    },
+    {
+     "t": 2.946208,
+     "d": 0.3125,
+     "w": "Aku"
+    },
+    {
+     "t": 3.258708,
+     "d": 0.3125,
+     "w": "sampai"
+    },
+    {
+     "t": 3.571208,
+     "d": 0.298916,
+     "w": "nonton"
+    },
+    {
+     "t": 3.870125,
+     "d": 0.638583,
+     "w": "ulangan"
+    },
+    {
+     "t": 4.766833,
+     "d": 0.815208,
+     "w": "penasaran"
+    }
+   ],
+   "lines": [
+    "Sul, liat [[Persib]] kemarin?",
+    "Aku sampai nonton [[ulangan]], penasaran."
+   ],
+   "chunks": [
+    {
+     "text": "Sul, liat [[Persib]] kemarin?",
+     "i0": 0,
+     "i1": 3,
+     "start": 0.272,
+     "end": 3.096,
+     "sdur": 2.824
+    },
+    {
+     "text": "Aku sampai nonton [[ulangan]], penasaran.",
+     "i0": 4,
+     "i1": 8,
+     "start": 3.116,
+     "end": 6.482,
+     "sdur": 3.366
+    }
+   ],
+   "cap_start": 0.272,
+   "cap_end": 6.482,
+   "audio": "vo/b1.mp3"
+  },
+  {
+   "kind": "beat",
+   "id": "s1",
+   "speaker": "samsul",
+   "start": 12.467,
+   "end": 21.367,
+   "vo_start": 12.817,
+   "vo_dur": 5.972041,
+   "eff_end": 5.752041,
+   "tail": 2.6,
+   "f_start": 374,
+   "f_end": 641,
+   "words": [
+    {
+     "t": 0.1,
+     "d": 0.408166,
+     "w": "Liat"
+    },
+    {
+     "t": 0.508166,
+     "d": 0.484708,
+     "w": "dong"
+    },
+    {
+     "t": 1.849,
+     "d": 0.357125,
+     "w": "Nol-nol"
+    },
+    {
+     "t": 2.206125,
+     "d": 0.510208,
+     "w": "lagi"
+    },
+    {
+     "t": 2.996958,
+     "d": 0.369875,
+     "w": "padahal"
+    },
+    {
+     "t": 3.366833,
+     "d": 0.242333,
+     "w": "main"
+    },
+    {
+     "t": 3.609166,
+     "d": 0.089291,
+     "w": "di"
+    },
+    {
+     "t": 3.698458,
+     "d": 0.089291,
+     "w": "Ge"
+    },
+    {
+     "t": 3.78775,
+     "d": 0.127541,
+     "w": "Be"
+    },
+    {
+     "t": 3.915291,
+     "d": 0.178583,
+     "w": "El"
+    },
+    {
+     "t": 4.093875,
+     "d": 0.267875,
+     "w": "A"
+    },
+    {
+     "t": 4.36175,
+     "d": 0.331625,
+     "w": "Capek"
+    },
+    {
+     "t": 4.693375,
+     "d": 0.255083,
+     "w": "pulang"
+    },
+    {
+     "t": 4.948458,
+     "d": 0.165833,
+     "w": "malah"
+    },
+    {
+     "t": 5.114291,
+     "d": 0.178583,
+     "w": "bawa"
+    },
+    {
+     "t": 5.292875,
+     "d": 0.459166,
+     "w": "kesel"
+    }
+   ],
+   "lines": [
+    "Liat dong. [[0-0]] lagi,",
+    "padahal main di [[GBLA]].",
+    "Capek pulang malah bawa [[kesel]]."
+   ],
+   "chunks": [
+    {
+     "text": "Liat dong. [[0-0]] lagi,",
+     "i0": 0,
+     "i1": 3,
+     "start": 0.27,
+     "end": 3.147,
+     "sdur": 2.877
+    },
+    {
+     "text": "padahal main di [[GBLA]].",
+     "i0": 4,
+     "i1": 10,
+     "start": 3.167,
+     "end": 4.512,
+     "sdur": 1.345
+    },
+    {
+     "text": "Capek pulang malah bawa [[kesel]].",
+     "i0": 11,
+     "i1": 15,
+     "start": 4.532,
+     "end": 6.652,
+     "sdur": 2.12
+    }
+   ],
+   "cap_start": 0.27,
+   "cap_end": 6.652,
+   "audio": "vo/s1.mp3"
+  },
+  {
+   "kind": "beat",
+   "id": "b2",
+   "speaker": "bagus",
+   "start": 21.367,
+   "end": 29.567,
+   "vo_start": 21.717,
+   "vo_dur": 5.5417499999999995,
+   "eff_end": 5.32175,
+   "tail": 2.3,
+   "f_start": 641,
+   "f_end": 887,
+   "words": [
+    {
+     "t": 0.102166,
+     "d": 0.298916,
+     "w": "Pekan"
+    },
+    {
+     "t": 0.401083,
+     "d": 0.217375,
+     "w": "lalu"
+    },
+    {
+     "t": 0.618458,
+     "d": 0.298916,
+     "w": "lawan"
+    },
+    {
+     "t": 0.917375,
+     "d": 0.529875,
+     "w": "Bhayangkara"
+    },
+    {
+     "t": 1.447291,
+     "d": 0.258125,
+     "w": "juga"
+    },
+    {
+     "t": 1.705416,
+     "d": 0.58425,
+     "w": "nol-nol"
+    },
+    {
+     "t": 2.547833,
+     "d": 0.421208,
+     "w": "kan"
+    },
+    {
+     "t": 3.881541,
+     "d": 0.298875,
+     "w": "Dua"
+    },
+    {
+     "t": 4.180416,
+     "d": 0.298916,
+     "w": "laga"
+    },
+    {
+     "t": 4.479333,
+     "d": 0.35325,
+     "w": "tanpa"
+    },
+    {
+     "t": 4.832625,
+     "d": 0.489125,
+     "w": "gol"
+    }
+   ],
+   "lines": [
+    "Pekan lalu lawan [[Bhayangkara]] juga [[0-0]], kan?",
+    "[[Dua laga tanpa gol]]."
+   ],
+   "chunks": [
+    {
+     "text": "Pekan lalu lawan [[Bhayangkara]] juga [[0-0]], kan?",
+     "i0": 0,
+     "i1": 6,
+     "start": 0.272,
+     "end": 4.032,
+     "sdur": 3.76
+    },
+    {
+     "text": "[[Dua laga tanpa gol]].",
+     "i0": 7,
+     "i1": 10,
+     "start": 4.052,
+     "end": 6.222,
+     "sdur": 2.17
+    }
+   ],
+   "cap_start": 0.272,
+   "cap_end": 6.222,
+   "audio": "vo/b2.mp3"
+  },
+  {
+   "kind": "beat",
+   "id": "s2",
+   "speaker": "samsul",
+   "start": 29.567,
+   "end": 39.733,
+   "vo_start": 29.917,
+   "vo_dur": 7.910291,
+   "eff_end": 7.690291,
+   "tail": 1.9,
+   "f_start": 887,
+   "f_end": 1192,
+   "words": [
+    {
+     "t": 0.1005,
+     "d": 0.267875,
+     "w": "Bola"
+    },
+    {
+     "t": 0.368375,
+     "d": 0.255083,
+     "w": "jalan"
+    },
+    {
+     "t": 0.623458,
+     "d": 0.446416,
+     "w": "terus"
+    },
+    {
+     "t": 1.31225,
+     "d": 0.242333,
+     "w": "tapi"
+    },
+    {
+     "t": 1.554583,
+     "d": 0.127541,
+     "w": "nggak"
+    },
+    {
+     "t": 1.682125,
+     "d": 0.153041,
+     "w": "ada"
+    },
+    {
+     "t": 1.835208,
+     "d": 0.127541,
+     "w": "yang"
+    },
+    {
+     "t": 1.96275,
+     "d": 0.497458,
+     "w": "masuk"
+    },
+    {
+     "t": 3.315541,
+     "d": 0.280625,
+     "w": "Tolik"
+    },
+    {
+     "t": 3.596166,
+     "d": 0.331625,
+     "w": "nyebut"
+    },
+    {
+     "t": 3.927791,
+     "d": 0.242333,
+     "w": "soal"
+    },
+    {
+     "t": 4.170166,
+     "d": 0.548458,
+     "w": "penyelesaian"
+    },
+    {
+     "t": 4.718625,
+     "d": 0.535708,
+     "w": "akhir"
+    },
+    {
+     "t": 6.108666,
+     "d": 0.229583,
+     "w": "Ya"
+    },
+    {
+     "t": 6.33825,
+     "d": 0.5995,
+     "w": "iyalah"
+    },
+    {
+     "t": 7.167333,
+     "d": 0.522958,
+     "w": "Coach"
+    }
+   ],
+   "lines": [
+    "Bola [[jalan terus]],",
+    "tapi [[nggak ada yang masuk]].",
+    "Tolic nyebut soal [[penyelesaian akhir]].",
+    "[[Ya iyalah]], Coach."
+   ],
+   "chunks": [
+    {
+     "text": "Bola [[jalan terus]],",
+     "i0": 0,
+     "i1": 2,
+     "start": 0.271,
+     "end": 1.462,
+     "sdur": 1.191
+    },
+    {
+     "text": "tapi [[nggak ada yang masuk]].",
+     "i0": 3,
+     "i1": 7,
+     "start": 1.482,
+     "end": 3.466,
+     "sdur": 1.984
+    },
+    {
+     "text": "Tolic nyebut soal [[penyelesaian akhir]].",
+     "i0": 8,
+     "i1": 12,
+     "start": 3.486,
+     "end": 6.259,
+     "sdur": 2.773
+    },
+    {
+     "text": "[[Ya iyalah]], Coach.",
+     "i0": 13,
+     "i1": 15,
+     "start": 6.279,
+     "end": 8.59,
+     "sdur": 2.311
+    }
+   ],
+   "cap_start": 0.271,
+   "cap_end": 8.59,
+   "audio": "vo/s2.mp3"
+  },
+  {
+   "kind": "beat",
+   "id": "b3",
+   "speaker": "bagus",
+   "start": 39.733,
+   "end": 47.133,
+   "vo_start": 40.083,
+   "vo_dur": 4.454749,
+   "eff_end": 4.234749,
+   "tail": 2.6,
+   "f_start": 1192,
+   "f_end": 1414,
+   "words": [
+    {
+     "t": 0.117916,
+     "d": 0.3125,
+     "w": "Tanggal"
+    },
+    {
+     "t": 0.430416,
+     "d": 0.230958,
+     "w": "empat"
+    },
+    {
+     "t": 0.661416,
+     "d": 0.27175,
+     "w": "belas"
+    },
+    {
+     "t": 0.933166,
+     "d": 0.230958,
+     "w": "lawan"
+    },
+    {
+     "t": 1.164125,
+     "d": 0.679333,
+     "w": "Borneo"
+    },
+    {
+     "t": 2.155958,
+     "d": 0.258166,
+     "w": "kalau"
+    },
+    {
+     "t": 2.414125,
+     "d": 0.163041,
+     "w": "nggak"
+    },
+    {
+     "t": 2.577166,
+     "d": 0.285333,
+     "w": "menang"
+    },
+    {
+     "t": 2.8625,
+     "d": 0.244583,
+     "w": "kita"
+    },
+    {
+     "t": 3.107083,
+     "d": 0.448333,
+     "w": "digigit"
+    },
+    {
+     "t": 3.555416,
+     "d": 0.163041,
+     "w": "yang"
+    },
+    {
+     "t": 3.718458,
+     "d": 0.516291,
+     "w": "lain"
+    }
+   ],
+   "lines": [
+    "Tanggal [[14]] lawan [[Borneo]],",
+    "kalau nggak menang kita [[digigit yang lain]]."
+   ],
+   "chunks": [
+    {
+     "text": "Tanggal [[14]] lawan [[Borneo]],",
+     "i0": 0,
+     "i1": 4,
+     "start": 0.288,
+     "end": 2.306,
+     "sdur": 2.018
+    },
+    {
+     "text": "kalau nggak menang kita [[digigit yang lain]].",
+     "i0": 5,
+     "i1": 11,
+     "start": 2.326,
+     "end": 5.135,
+     "sdur": 2.809
+    }
+   ],
+   "cap_start": 0.288,
+   "cap_end": 5.135,
+   "audio": "vo/b3.mp3"
+  },
+  {
+   "kind": "beat",
+   "id": "s3",
+   "speaker": "samsul",
+   "start": 47.133,
+   "end": 56.567,
+   "vo_start": 47.483,
+   "vo_dur": 6.979208,
+   "eff_end": 6.759208,
+   "tail": 2.1,
+   "f_start": 1414,
+   "f_end": 1697,
+   "words": [
+    {
+     "t": 0.1,
+     "d": 0.459166,
+     "w": "Wajib"
+    },
+    {
+     "t": 0.559166,
+     "d": 0.293375,
+     "w": "tiga"
+    },
+    {
+     "t": 0.852541,
+     "d": 0.510208,
+     "w": "poin"
+    },
+    {
+     "t": 2.218875,
+     "d": 0.267875,
+     "w": "Aku"
+    },
+    {
+     "t": 2.48675,
+     "d": 0.0765,
+     "w": "ke"
+    },
+    {
+     "t": 2.56325,
+     "d": 0.242333,
+     "w": "rumah"
+    },
+    {
+     "t": 2.805625,
+     "d": 0.344375,
+     "w": "lu"
+    },
+    {
+     "t": 3.417875,
+     "d": 0.242333,
+     "w": "kita"
+    },
+    {
+     "t": 3.660208,
+     "d": 0.306125,
+     "w": "nonton"
+    },
+    {
+     "t": 3.966333,
+     "d": 0.522958,
+     "w": "bareng"
+    },
+    {
+     "t": 5.343375,
+     "d": 0.497458,
+     "w": "Semoga"
+    },
+    {
+     "t": 5.840833,
+     "d": 0.344375,
+     "w": "maungnya"
+    },
+    {
+     "t": 6.185208,
+     "d": 0.574,
+     "w": "lapar"
+    }
+   ],
+   "lines": [
+    "[[Wajib tiga poin]].",
+    "Aku ke rumah lu, kita [[nonton bareng]].",
+    "Semoga [[maungnya lapar]]."
+   ],
+   "chunks": [
+    {
+     "text": "[[Wajib tiga poin]].",
+     "i0": 0,
+     "i1": 2,
+     "start": 0.27,
+     "end": 2.369,
+     "sdur": 2.099
+    },
+    {
+     "text": "Aku ke rumah lu, kita [[nonton bareng]].",
+     "i0": 3,
+     "i1": 9,
+     "start": 2.389,
+     "end": 5.493,
+     "sdur": 3.104
+    },
+    {
+     "text": "Semoga [[maungnya lapar]].",
+     "i0": 10,
+     "i1": 12,
+     "start": 5.513,
+     "end": 7.659,
+     "sdur": 2.146
+    }
+   ],
+   "cap_start": 0.27,
+   "cap_end": 7.659,
+   "audio": "vo/s3.mp3"
+  },
+  {
+   "kind": "outro",
+   "id": "outro",
+   "start": 56.567,
+   "end": 60.167,
+   "f_start": 1697,
+   "f_end": 1805
+  }
+ ]
+}

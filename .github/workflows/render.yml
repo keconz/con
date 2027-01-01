@@ -1,0 +1,119 @@
+name: Render Persib Stickman
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Mode render: test (potongan 720x1280) atau full (1080x1920)"
+        type: choice
+        options:
+          - test
+          - full
+        default: test
+      seconds:
+        description: "Durasi potongan untuk mode test (detik, mulai dari 0; default 10)"
+        default: "10"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render + verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libcairo2 fontconfig
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip -q
+          pip install -q -r requirements.txt
+
+      - name: Install bundled fonts
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/share/fonts"
+          cp fonts/*.ttf "$HOME/.local/share/fonts/"
+          fc-cache -f "$HOME/.local/share/fonts"
+          fc-list : family | grep -iE "bebas neue|anton|poppins" | sort -u
+          fc-match "Bebas Neue"
+          fc-match "Anton"
+          fc-match "Poppins:bold"
+
+      - name: Mix VO audio
+        run: python3 mix_audio.py out/audio_full.wav
+
+      - name: Render video
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "$MODE" = "full" ]; then
+            OUT="out/persib_talk_full_1080x1920.mp4"
+            python3 render.py video "$OUT" out/audio_full.wav
+          else
+            SEC="${{ github.event.inputs.seconds }}"
+            SEC="${SEC:-10}"
+            if ! python3 -c "import sys; v=float('$SEC'); sys.exit(0 if 0 < v <= 60.167 else 1)"; then
+              echo "::error::input seconds tidak valid: $SEC (harus 0 < seconds <= 60.167)"
+              exit 1
+            fi
+            OUT="out/persib_talk_${SEC}s_720x1280.mp4"
+            python3 render_test.py "$OUT" out/audio_full.wav 0 "$SEC"
+          fi
+          echo "VIDEO=$OUT" >> "$GITHUB_ENV"
+          ls -lh out/
+
+      - name: Verify output (ffprobe + QA frames)
+        run: |
+          set -euo pipefail
+          mkdir -p qa
+          ffprobe -v error -show_format -show_streams -of json "$VIDEO" > qa/ffprobe.json
+          ffprobe -v error \
+            -show_entries format=duration,size,bit_rate:stream=index,codec_type,codec_name,profile,width,height,pix_fmt,r_frame_rate,avg_frame_rate,nb_frames,sample_rate,channels,bit_rate \
+            -of default=noprint_wrappers=1 "$VIDEO" | tee qa/ffprobe.txt
+          DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VIDEO")"
+          for P in 0.15 0.50 0.85; do
+            T="$(python3 -c "print(round(float('$DUR')*$P, 2))")"
+            ffmpeg -y -v error -ss "$T" -i "$VIDEO" -frames:v 1 "qa/frame_${T}s.png"
+          done
+          ls -lh qa/
+          {
+            echo "### Render selesai"
+            echo ""
+            echo "- Video: \`$VIDEO\`"
+            echo "- Ukuran: $(stat -c%s "$VIDEO") byte"
+            echo "- Durasi: $DUR s"
+            echo ""
+            echo '```'
+            cat qa/ffprobe.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: persib-render-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            qa/
+          if-no-files-found: error
+          retention-days: 14
