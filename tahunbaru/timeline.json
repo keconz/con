@@ -1,0 +1,1122 @@
+{
+ "title": "MALAM TAHUN BARU, MALAH DISURUH LEMBUR!",
+ "fps": 30,
+ "w": 720,
+ "h": 1280,
+ "total": 60.0,
+ "frames": 1800,
+ "vo_base_rate": 19,
+ "vo_total": 45.235,
+ "gap": 0.362,
+ "intro": {
+  "t0": 0.0,
+  "t1": 2.6
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "t0": 2.6,
+   "t1": 23.254,
+   "tag": "ADEGAN 1",
+   "label": "DI DALAM INDOMARET, MALAM TAHUN BARU"
+  },
+  {
+   "id": 2,
+   "t0": 23.254,
+   "t1": 40.448,
+   "tag": "ADEGAN 2",
+   "label": "MENJELANG TENGAH MALAM"
+  },
+  {
+   "id": 3,
+   "t0": 40.448,
+   "t1": 56.978,
+   "tag": "ADEGAN 3",
+   "label": "PLOT TWIST"
+  }
+ ],
+ "beats": [
+  {
+   "id": "l01",
+   "who": "Acil",
+   "text": "Ya ampun, malam tahun baru bukannya bakar-bakaran, malah bakar tenaga di Indomaret!",
+   "file": "vo/l01.wav",
+   "t0": 3.02,
+   "dur": 3.805,
+   "t1": 6.825,
+   "vo_t0": 3.02,
+   "words": [
+    {
+     "w": "Ya",
+     "t": 3.065,
+     "d": 0.12
+    },
+    {
+     "w": "ampun",
+     "t": 3.185,
+     "d": 0.43
+    },
+    {
+     "w": "malam",
+     "t": 3.825,
+     "d": 0.2
+    },
+    {
+     "w": "tahun",
+     "t": 4.025,
+     "d": 0.19
+    },
+    {
+     "w": "baru",
+     "t": 4.215,
+     "d": 0.13
+    },
+    {
+     "w": "bukannya",
+     "t": 4.345,
+     "d": 0.28
+    },
+    {
+     "w": "bakar-bakaran",
+     "t": 4.625,
+     "d": 0.66
+    },
+    {
+     "w": "malah",
+     "t": 5.505,
+     "d": 0.18
+    },
+    {
+     "w": "bakar",
+     "t": 5.685,
+     "d": 0.18
+    },
+    {
+     "w": "tenaga",
+     "t": 5.865,
+     "d": 0.29
+    },
+    {
+     "w": "di",
+     "t": 6.155,
+     "d": 0.06
+    },
+    {
+     "w": "Indomaret",
+     "t": 6.215,
+     "d": 0.54
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "who": "Neng",
+   "text": "Namanya juga karyawan, Cil. Orang lain menghitung mundur pergantian tahun, kita menghitung stok barang!",
+   "file": "vo/l02.wav",
+   "t0": 7.187,
+   "dur": 6.64,
+   "t1": 13.827,
+   "vo_t0": 7.187,
+   "words": [
+    {
+     "w": "Namanya",
+     "t": 7.232,
+     "d": 0.512
+    },
+    {
+     "w": "juga",
+     "t": 7.744,
+     "d": 0.305
+    },
+    {
+     "w": "karyawan",
+     "t": 8.049,
+     "d": 0.659
+    },
+    {
+     "w": "Cil",
+     "t": 8.945,
+     "d": 0.433
+    },
+    {
+     "w": "Orang",
+     "t": 10.026,
+     "d": 0.295
+    },
+    {
+     "w": "lain",
+     "t": 10.322,
+     "d": 0.256
+    },
+    {
+     "w": "menghitung",
+     "t": 10.578,
+     "d": 0.364
+    },
+    {
+     "w": "mundur",
+     "t": 10.942,
+     "d": 0.295
+    },
+    {
+     "w": "pergantian",
+     "t": 11.237,
+     "d": 0.502
+    },
+    {
+     "w": "tahun",
+     "t": 11.739,
+     "d": 0.423
+    },
+    {
+     "w": "kita",
+     "t": 12.408,
+     "d": 0.226
+    },
+    {
+     "w": "menghitung",
+     "t": 12.635,
+     "d": 0.374
+    },
+    {
+     "w": "stok",
+     "t": 13.009,
+     "d": 0.276
+    },
+    {
+     "w": "barang",
+     "t": 13.284,
+     "d": 0.472
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "who": "Bagus",
+   "text": "Sudahlah, yang penting malam ini kita tetap bisa merayakan tahun baru.",
+   "file": "vo/l03.wav",
+   "t0": 14.189,
+   "dur": 3.251,
+   "t1": 17.44,
+   "vo_t0": 14.189,
+   "words": [
+    {
+     "w": "Sudahlah",
+     "t": 14.234,
+     "d": 0.636
+    },
+    {
+     "w": "yang",
+     "t": 15.107,
+     "d": 0.162
+    },
+    {
+     "w": "penting",
+     "t": 15.268,
+     "d": 0.205
+    },
+    {
+     "w": "malam",
+     "t": 15.473,
+     "d": 0.162
+    },
+    {
+     "w": "ini",
+     "t": 15.635,
+     "d": 0.226
+    },
+    {
+     "w": "kita",
+     "t": 15.861,
+     "d": 0.183
+    },
+    {
+     "w": "tetap",
+     "t": 16.044,
+     "d": 0.205
+    },
+    {
+     "w": "bisa",
+     "t": 16.249,
+     "d": 0.172
+    },
+    {
+     "w": "merayakan",
+     "t": 16.422,
+     "d": 0.356
+    },
+    {
+     "w": "tahun",
+     "t": 16.777,
+     "d": 0.226
+    },
+    {
+     "w": "baru",
+     "t": 17.003,
+     "d": 0.366
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "who": "Acil",
+   "text": "Memangnya kita mau merayakan apa, Gus?",
+   "file": "vo/l04.wav",
+   "t0": 17.802,
+   "dur": 2.075,
+   "t1": 19.877,
+   "vo_t0": 17.802,
+   "words": [
+    {
+     "w": "Memangnya",
+     "t": 17.847,
+     "d": 0.38
+    },
+    {
+     "w": "kita",
+     "t": 18.227,
+     "d": 0.18
+    },
+    {
+     "w": "mau",
+     "t": 18.407,
+     "d": 0.12
+    },
+    {
+     "w": "merayakan",
+     "t": 18.527,
+     "d": 0.3
+    },
+    {
+     "w": "apa",
+     "t": 18.827,
+     "d": 0.38
+    },
+    {
+     "w": "Gus",
+     "t": 19.407,
+     "d": 0.4
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "who": "Bagus",
+   "text": "Merayakan pergantian tahun... dari shift sore ke shift malam!",
+   "file": "vo/l05.wav",
+   "t0": 20.239,
+   "dur": 2.615,
+   "t1": 22.854,
+   "vo_t0": 20.239,
+   "words": [
+    {
+     "w": "Merayakan",
+     "t": 20.284,
+     "d": 0.399
+    },
+    {
+     "w": "pergantian",
+     "t": 20.683,
+     "d": 0.377
+    },
+    {
+     "w": "tahun",
+     "t": 21.06,
+     "d": 0.366
+    },
+    {
+     "w": "dari",
+     "t": 21.426,
+     "d": 0.172
+    },
+    {
+     "w": "shift",
+     "t": 21.599,
+     "d": 0.215
+    },
+    {
+     "w": "sore",
+     "t": 21.814,
+     "d": 0.237
+    },
+    {
+     "w": "ke",
+     "t": 22.051,
+     "d": 0.075
+    },
+    {
+     "w": "shift",
+     "t": 22.127,
+     "d": 0.226
+    },
+    {
+     "w": "malam",
+     "t": 22.353,
+     "d": 0.431
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "who": "Neng",
+   "text": "Eh, kalian lihat jam! Sebentar lagi jam dua belas!",
+   "file": "vo/l06.wav",
+   "t0": 23.804,
+   "dur": 4.189,
+   "t1": 27.993,
+   "vo_t0": 23.804,
+   "words": [
+    {
+     "w": "Eh",
+     "t": 23.849,
+     "d": 0.325
+    },
+    {
+     "w": "kalian",
+     "t": 24.44,
+     "d": 0.384
+    },
+    {
+     "w": "lihat",
+     "t": 24.823,
+     "d": 0.305
+    },
+    {
+     "w": "jam",
+     "t": 25.129,
+     "d": 0.354
+    },
+    {
+     "w": "Sebentar",
+     "t": 26.132,
+     "d": 0.453
+    },
+    {
+     "w": "lagi",
+     "t": 26.584,
+     "d": 0.374
+    },
+    {
+     "w": "jam",
+     "t": 26.958,
+     "d": 0.226
+    },
+    {
+     "w": "dua",
+     "t": 27.185,
+     "d": 0.226
+    },
+    {
+     "w": "belas",
+     "t": 27.411,
+     "d": 0.512
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "who": "Acil",
+   "text": "Wah, akhirnya! Selamat tinggal tahun lama, semoga tahun baru kita lebih sejahtera!",
+   "file": "vo/l07.wav",
+   "t0": 28.355,
+   "dur": 4.76,
+   "t1": 33.115,
+   "vo_t0": 28.355,
+   "words": [
+    {
+     "w": "Wah",
+     "t": 28.4,
+     "d": 0.42
+    },
+    {
+     "w": "akhirnya",
+     "t": 28.97,
+     "d": 0.59
+    },
+    {
+     "w": "Selamat",
+     "t": 30.215,
+     "d": 0.34
+    },
+    {
+     "w": "tinggal",
+     "t": 30.555,
+     "d": 0.2
+    },
+    {
+     "w": "tahun",
+     "t": 30.755,
+     "d": 0.2
+    },
+    {
+     "w": "lama",
+     "t": 30.955,
+     "d": 0.39
+    },
+    {
+     "w": "semoga",
+     "t": 31.565,
+     "d": 0.29
+    },
+    {
+     "w": "tahun",
+     "t": 31.855,
+     "d": 0.19
+    },
+    {
+     "w": "baru",
+     "t": 32.045,
+     "d": 0.15
+    },
+    {
+     "w": "kita",
+     "t": 32.195,
+     "d": 0.17
+    },
+    {
+     "w": "lebih",
+     "t": 32.365,
+     "d": 0.15
+    },
+    {
+     "w": "sejahtera",
+     "t": 32.515,
+     "d": 0.53
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "who": "Bagus",
+   "text": "Aamiin! Semoga tahun depan gaji naik, bonus banyak, dan libur panjang!",
+   "file": "vo/l08.wav",
+   "t0": 33.477,
+   "dur": 4.663,
+   "t1": 38.14,
+   "vo_t0": 33.477,
+   "words": [
+    {
+     "w": "Aamiin",
+     "t": 33.522,
+     "d": 0.56
+    },
+    {
+     "w": "Semoga",
+     "t": 34.794,
+     "d": 0.323
+    },
+    {
+     "w": "tahun",
+     "t": 35.117,
+     "d": 0.215
+    },
+    {
+     "w": "depan",
+     "t": 35.333,
+     "d": 0.194
+    },
+    {
+     "w": "gaji",
+     "t": 35.527,
+     "d": 0.215
+    },
+    {
+     "w": "naik",
+     "t": 35.742,
+     "d": 0.388
+    },
+    {
+     "w": "bonus",
+     "t": 36.335,
+     "d": 0.28
+    },
+    {
+     "w": "banyak",
+     "t": 36.615,
+     "d": 0.42
+    },
+    {
+     "w": "dan",
+     "t": 37.197,
+     "d": 0.162
+    },
+    {
+     "w": "libur",
+     "t": 37.359,
+     "d": 0.205
+    },
+    {
+     "w": "panjang",
+     "t": 37.563,
+     "d": 0.506
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "who": "Neng",
+   "text": "Aamiin paling keras!",
+   "file": "vo/l09.wav",
+   "t0": 38.502,
+   "dur": 1.326,
+   "t1": 39.828,
+   "vo_t0": 38.502,
+   "words": [
+    {
+     "w": "Aamiin",
+     "t": 38.547,
+     "d": 0.354
+    },
+    {
+     "w": "paling",
+     "t": 38.901,
+     "d": 0.315
+    },
+    {
+     "w": "keras",
+     "t": 39.216,
+     "d": 0.541
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "who": "Acil",
+   "text": "Lho, ada pesan dari grup kerja!",
+   "file": "vo/l10.wav",
+   "t0": 41.998,
+   "dur": 1.735,
+   "t1": 43.733,
+   "vo_t0": 41.998,
+   "words": [
+    {
+     "w": "Lho",
+     "t": 42.043,
+     "d": 0.36
+    },
+    {
+     "w": "ada",
+     "t": 42.613,
+     "d": 0.16
+    },
+    {
+     "w": "pesan",
+     "t": 42.773,
+     "d": 0.21
+    },
+    {
+     "w": "dari",
+     "t": 42.983,
+     "d": 0.12
+    },
+    {
+     "w": "grup",
+     "t": 43.103,
+     "d": 0.15
+    },
+    {
+     "w": "kerja",
+     "t": 43.253,
+     "d": 0.41
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "who": "Neng",
+   "text": "Apa katanya, Cil?",
+   "file": "vo/l11.wav",
+   "t0": 44.095,
+   "dur": 1.641,
+   "t1": 45.736,
+   "vo_t0": 44.095,
+   "words": [
+    {
+     "w": "Apa",
+     "t": 44.14,
+     "d": 0.285
+    },
+    {
+     "w": "katanya",
+     "t": 44.425,
+     "d": 0.62
+    },
+    {
+     "w": "Cil",
+     "t": 45.282,
+     "d": 0.384
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "who": "Acil",
+   "text": "Besok tanggal satu, semua karyawan masuk jam enam pagi!",
+   "file": "vo/l12.wav",
+   "t0": 46.098,
+   "dur": 2.735,
+   "t1": 48.833,
+   "vo_t0": 46.098,
+   "words": [
+    {
+     "w": "Besok",
+     "t": 46.143,
+     "d": 0.29
+    },
+    {
+     "w": "tanggal",
+     "t": 46.433,
+     "d": 0.2
+    },
+    {
+     "w": "satu",
+     "t": 46.633,
+     "d": 0.45
+    },
+    {
+     "w": "semua",
+     "t": 47.313,
+     "d": 0.25
+    },
+    {
+     "w": "karyawan",
+     "t": 47.563,
+     "d": 0.31
+    },
+    {
+     "w": "masuk",
+     "t": 47.873,
+     "d": 0.21
+    },
+    {
+     "w": "jam",
+     "t": 48.083,
+     "d": 0.14
+    },
+    {
+     "w": "enam",
+     "t": 48.223,
+     "d": 0.15
+    },
+    {
+     "w": "pagi",
+     "t": 48.373,
+     "d": 0.39
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "who": "Bagus",
+   "text": "Berarti tahun baru kita dimulai dengan semangat baru!",
+   "file": "vo/l13.wav",
+   "t0": 50.083,
+   "dur": 2.389,
+   "t1": 52.472,
+   "vo_t0": 50.083,
+   "words": [
+    {
+     "w": "Berarti",
+     "t": 50.128,
+     "d": 0.345
+    },
+    {
+     "w": "tahun",
+     "t": 50.473,
+     "d": 0.226
+    },
+    {
+     "w": "baru",
+     "t": 50.699,
+     "d": 0.237
+    },
+    {
+     "w": "kita",
+     "t": 50.936,
+     "d": 0.237
+    },
+    {
+     "w": "dimulai",
+     "t": 51.173,
+     "d": 0.334
+    },
+    {
+     "w": "dengan",
+     "t": 51.507,
+     "d": 0.183
+    },
+    {
+     "w": "semangat",
+     "t": 51.69,
+     "d": 0.302
+    },
+    {
+     "w": "baru",
+     "t": 51.992,
+     "d": 0.409
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "who": "Neng",
+   "text": "Semangat apaan, Gus?!",
+   "file": "vo/l14.wav",
+   "t0": 52.834,
+   "dur": 1.926,
+   "t1": 54.76,
+   "vo_t0": 52.834,
+   "words": [
+    {
+     "w": "Semangat",
+     "t": 52.879,
+     "d": 0.482
+    },
+    {
+     "w": "apaan",
+     "t": 53.361,
+     "d": 0.64
+    },
+    {
+     "w": "Gus",
+     "t": 54.257,
+     "d": 0.433
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "who": "Acil",
+   "text": "Semangat mencari lowongan kerja!",
+   "file": "vo/l15.wav",
+   "t0": 55.213,
+   "dur": 1.485,
+   "t1": 56.698,
+   "vo_t0": 55.213,
+   "words": [
+    {
+     "w": "Semangat",
+     "t": 55.258,
+     "d": 0.4
+    },
+    {
+     "w": "mencari",
+     "t": 55.658,
+     "d": 0.25
+    },
+    {
+     "w": "lowongan",
+     "t": 55.908,
+     "d": 0.27
+    },
+    {
+     "w": "kerja",
+     "t": 56.178,
+     "d": 0.45
+    }
+   ]
+  }
+ ],
+ "midnight_t": 34.427,
+ "tamat_t": 56.998,
+ "laughs": [
+  {
+   "id": "laugh_acil",
+   "who": "Acil",
+   "file": "vo/laugh_acil.wav",
+   "t0": 57.058,
+   "dur": 1.295
+  },
+  {
+   "id": "laugh_neng",
+   "who": "Neng",
+   "file": "vo/laugh_neng.wav",
+   "t0": 57.138,
+   "dur": 1.335
+  },
+  {
+   "id": "laugh_bagus",
+   "who": "Bagus",
+   "file": "vo/laugh_bagus.wav",
+   "t0": 57.098,
+   "dur": 1.387
+  }
+ ],
+ "laugh_end": 58.485,
+ "scene3_t0": 40.448,
+ "phone_pop_t": 41.368,
+ "sfx": [
+  {
+   "name": "whoosh",
+   "t": 0.02,
+   "vol": 0.8,
+   "dur": 0.45
+  },
+  {
+   "name": "slam",
+   "t": 0.22,
+   "vol": 0.9
+  },
+  {
+   "name": "slam",
+   "t": 0.52,
+   "vol": 0.9
+  },
+  {
+   "name": "slam",
+   "t": 0.8,
+   "vol": 1.0
+  },
+  {
+   "name": "pop",
+   "t": 1.02,
+   "vol": 0.8
+  },
+  {
+   "name": "sparkle",
+   "t": 1.05,
+   "vol": 0.6
+  },
+  {
+   "name": "whoosh",
+   "t": 2.32,
+   "vol": 0.7,
+   "dur": 0.4
+  },
+  {
+   "name": "firework_far",
+   "t": 4.3,
+   "vol": 0.55
+  },
+  {
+   "name": "firework_far",
+   "t": 10.6,
+   "vol": 0.55
+  },
+  {
+   "name": "firework_far",
+   "t": 15.9,
+   "vol": 0.55
+  },
+  {
+   "name": "firework_far",
+   "t": 20.9,
+   "vol": 0.55
+  },
+  {
+   "name": "whoosh",
+   "t": 23.104,
+   "vol": 0.6,
+   "dur": 0.35
+  },
+  {
+   "name": "tick",
+   "t": 23.354,
+   "vol": 0.55
+  },
+  {
+   "name": "tick",
+   "t": 23.854,
+   "vol": 0.5800000000000001
+  },
+  {
+   "name": "firework_far",
+   "t": 23.854,
+   "vol": 0.5
+  },
+  {
+   "name": "tick",
+   "t": 24.354,
+   "vol": 0.6100000000000001
+  },
+  {
+   "name": "tick",
+   "t": 24.854,
+   "vol": 0.64
+  },
+  {
+   "name": "tick",
+   "t": 25.354,
+   "vol": 0.67
+  },
+  {
+   "name": "tick",
+   "t": 25.854,
+   "vol": 0.7000000000000001
+  },
+  {
+   "name": "tick",
+   "t": 26.354,
+   "vol": 0.73
+  },
+  {
+   "name": "tick",
+   "t": 26.854,
+   "vol": 0.76
+  },
+  {
+   "name": "tick",
+   "t": 27.354,
+   "vol": 0.79
+  },
+  {
+   "name": "tick",
+   "t": 27.854,
+   "vol": 0.8200000000000001
+  },
+  {
+   "name": "tick",
+   "t": 28.354,
+   "vol": 0.8500000000000001
+  },
+  {
+   "name": "tick",
+   "t": 28.854,
+   "vol": 0.88
+  },
+  {
+   "name": "tick",
+   "t": 29.354,
+   "vol": 0.91
+  },
+  {
+   "name": "tick",
+   "t": 29.854,
+   "vol": 0.9400000000000001
+  },
+  {
+   "name": "tick",
+   "t": 30.354,
+   "vol": 0.97
+  },
+  {
+   "name": "tick",
+   "t": 30.854,
+   "vol": 1.0
+  },
+  {
+   "name": "tick",
+   "t": 31.354,
+   "vol": 1.03
+  },
+  {
+   "name": "tick",
+   "t": 31.854,
+   "vol": 1.06
+  },
+  {
+   "name": "tick",
+   "t": 32.354,
+   "vol": 1.09
+  },
+  {
+   "name": "tick",
+   "t": 32.854,
+   "vol": 1.12
+  },
+  {
+   "name": "tick",
+   "t": 33.354,
+   "vol": 1.15
+  },
+  {
+   "name": "tick",
+   "t": 33.854,
+   "vol": 1.1800000000000002
+  },
+  {
+   "name": "tick",
+   "t": 34.354,
+   "vol": 1.21
+  },
+  {
+   "name": "firework_big",
+   "t": 34.427,
+   "vol": 1.0
+  },
+  {
+   "name": "sparkle",
+   "t": 34.477,
+   "vol": 0.85
+  },
+  {
+   "name": "cheer",
+   "t": 34.477,
+   "vol": 0.5,
+   "dur": 1.6
+  },
+  {
+   "name": "firework_big",
+   "t": 34.607,
+   "vol": 0.85
+  },
+  {
+   "name": "firework_big",
+   "t": 34.847,
+   "vol": 0.8
+  },
+  {
+   "name": "whoosh",
+   "t": 40.328,
+   "vol": 0.65,
+   "dur": 0.35
+  },
+  {
+   "name": "phone_buzz",
+   "t": 40.728,
+   "vol": 0.95,
+   "dur": 0.55
+  },
+  {
+   "name": "phone_ding",
+   "t": 41.368,
+   "vol": 0.95
+  },
+  {
+   "name": "pop",
+   "t": 41.948,
+   "vol": 0.45
+  },
+  {
+   "name": "firework_far",
+   "t": 44.248,
+   "vol": 0.45
+  },
+  {
+   "name": "pop",
+   "t": 49.743,
+   "vol": 0.6
+  },
+  {
+   "name": "sparkle",
+   "t": 49.783,
+   "vol": 0.55
+  },
+  {
+   "name": "firework_far",
+   "t": 50.883,
+   "vol": 0.45
+  },
+  {
+   "name": "whoosh",
+   "t": 56.778,
+   "vol": 0.7,
+   "dur": 0.35
+  },
+  {
+   "name": "slam",
+   "t": 56.998,
+   "vol": 1.0
+  },
+  {
+   "name": "sparkle",
+   "t": 57.348,
+   "vol": 0.6
+  },
+  {
+   "name": "firework_far",
+   "t": 57.898,
+   "vol": 0.5
+  }
+ ]
+}

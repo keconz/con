@@ -1,0 +1,885 @@
+{
+ "base_rate": 19,
+ "chars": {
+  "Acil": {
+   "voice": "id-ID-ArdiNeural",
+   "pitch": "+16Hz",
+   "dr": 6,
+   "label": "mengeluh, agak tinggi"
+  },
+  "Neng": {
+   "voice": "id-ID-GadisNeural",
+   "pitch": "+3Hz",
+   "dr": 8,
+   "label": "perempuan, cerewet"
+  },
+  "Bagus": {
+   "voice": "id-ID-ArdiNeural",
+   "pitch": "-14Hz",
+   "dr": -3,
+   "label": "santai, kalem"
+  }
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "who": "Acil",
+   "text": "Ya ampun, malam tahun baru bukannya bakar-bakaran, malah bakar tenaga di Indomaret!",
+   "file": "vo/l01.wav",
+   "dur": 3.805,
+   "rate": "+25%",
+   "pitch": "+16Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Ya",
+     "t": 0.045,
+     "d": 0.12
+    },
+    {
+     "w": "ampun",
+     "t": 0.165,
+     "d": 0.43
+    },
+    {
+     "w": "malam",
+     "t": 0.805,
+     "d": 0.2
+    },
+    {
+     "w": "tahun",
+     "t": 1.005,
+     "d": 0.19
+    },
+    {
+     "w": "baru",
+     "t": 1.195,
+     "d": 0.13
+    },
+    {
+     "w": "bukannya",
+     "t": 1.325,
+     "d": 0.28
+    },
+    {
+     "w": "bakar-bakaran",
+     "t": 1.605,
+     "d": 0.66
+    },
+    {
+     "w": "malah",
+     "t": 2.485,
+     "d": 0.18
+    },
+    {
+     "w": "bakar",
+     "t": 2.665,
+     "d": 0.18
+    },
+    {
+     "w": "tenaga",
+     "t": 2.845,
+     "d": 0.29
+    },
+    {
+     "w": "di",
+     "t": 3.135,
+     "d": 0.06
+    },
+    {
+     "w": "Indomaret",
+     "t": 3.195,
+     "d": 0.54
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "who": "Neng",
+   "text": "Namanya juga karyawan, Cil. Orang lain menghitung mundur pergantian tahun, kita menghitung stok barang!",
+   "file": "vo/l02.wav",
+   "dur": 6.64,
+   "rate": "+27%",
+   "pitch": "+3Hz",
+   "voice": "id-ID-GadisNeural",
+   "words": [
+    {
+     "w": "Namanya",
+     "t": 0.045,
+     "d": 0.512
+    },
+    {
+     "w": "juga",
+     "t": 0.557,
+     "d": 0.305
+    },
+    {
+     "w": "karyawan",
+     "t": 0.862,
+     "d": 0.659
+    },
+    {
+     "w": "Cil",
+     "t": 1.758,
+     "d": 0.433
+    },
+    {
+     "w": "Orang",
+     "t": 2.839,
+     "d": 0.295
+    },
+    {
+     "w": "lain",
+     "t": 3.135,
+     "d": 0.256
+    },
+    {
+     "w": "menghitung",
+     "t": 3.391,
+     "d": 0.364
+    },
+    {
+     "w": "mundur",
+     "t": 3.755,
+     "d": 0.295
+    },
+    {
+     "w": "pergantian",
+     "t": 4.05,
+     "d": 0.502
+    },
+    {
+     "w": "tahun",
+     "t": 4.552,
+     "d": 0.423
+    },
+    {
+     "w": "kita",
+     "t": 5.221,
+     "d": 0.226
+    },
+    {
+     "w": "menghitung",
+     "t": 5.448,
+     "d": 0.374
+    },
+    {
+     "w": "stok",
+     "t": 5.822,
+     "d": 0.276
+    },
+    {
+     "w": "barang",
+     "t": 6.097,
+     "d": 0.472
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "who": "Bagus",
+   "text": "Sudahlah, yang penting malam ini kita tetap bisa merayakan tahun baru.",
+   "file": "vo/l03.wav",
+   "dur": 3.251,
+   "rate": "+16%",
+   "pitch": "-14Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Sudahlah",
+     "t": 0.045,
+     "d": 0.636
+    },
+    {
+     "w": "yang",
+     "t": 0.918,
+     "d": 0.162
+    },
+    {
+     "w": "penting",
+     "t": 1.079,
+     "d": 0.205
+    },
+    {
+     "w": "malam",
+     "t": 1.284,
+     "d": 0.162
+    },
+    {
+     "w": "ini",
+     "t": 1.446,
+     "d": 0.226
+    },
+    {
+     "w": "kita",
+     "t": 1.672,
+     "d": 0.183
+    },
+    {
+     "w": "tetap",
+     "t": 1.855,
+     "d": 0.205
+    },
+    {
+     "w": "bisa",
+     "t": 2.06,
+     "d": 0.172
+    },
+    {
+     "w": "merayakan",
+     "t": 2.233,
+     "d": 0.356
+    },
+    {
+     "w": "tahun",
+     "t": 2.588,
+     "d": 0.226
+    },
+    {
+     "w": "baru",
+     "t": 2.814,
+     "d": 0.366
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "who": "Acil",
+   "text": "Memangnya kita mau merayakan apa, Gus?",
+   "file": "vo/l04.wav",
+   "dur": 2.075,
+   "rate": "+25%",
+   "pitch": "+16Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Memangnya",
+     "t": 0.045,
+     "d": 0.38
+    },
+    {
+     "w": "kita",
+     "t": 0.425,
+     "d": 0.18
+    },
+    {
+     "w": "mau",
+     "t": 0.605,
+     "d": 0.12
+    },
+    {
+     "w": "merayakan",
+     "t": 0.725,
+     "d": 0.3
+    },
+    {
+     "w": "apa",
+     "t": 1.025,
+     "d": 0.38
+    },
+    {
+     "w": "Gus",
+     "t": 1.605,
+     "d": 0.4
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "who": "Bagus",
+   "text": "Merayakan pergantian tahun... dari shift sore ke shift malam!",
+   "file": "vo/l05.wav",
+   "dur": 2.615,
+   "rate": "+16%",
+   "pitch": "-14Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Merayakan",
+     "t": 0.045,
+     "d": 0.399
+    },
+    {
+     "w": "pergantian",
+     "t": 0.444,
+     "d": 0.377
+    },
+    {
+     "w": "tahun",
+     "t": 0.821,
+     "d": 0.366
+    },
+    {
+     "w": "dari",
+     "t": 1.187,
+     "d": 0.172
+    },
+    {
+     "w": "shift",
+     "t": 1.36,
+     "d": 0.215
+    },
+    {
+     "w": "sore",
+     "t": 1.575,
+     "d": 0.237
+    },
+    {
+     "w": "ke",
+     "t": 1.812,
+     "d": 0.075
+    },
+    {
+     "w": "shift",
+     "t": 1.888,
+     "d": 0.226
+    },
+    {
+     "w": "malam",
+     "t": 2.114,
+     "d": 0.431
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "who": "Neng",
+   "text": "Eh, kalian lihat jam! Sebentar lagi jam dua belas!",
+   "file": "vo/l06.wav",
+   "dur": 4.189,
+   "rate": "+27%",
+   "pitch": "+3Hz",
+   "voice": "id-ID-GadisNeural",
+   "words": [
+    {
+     "w": "Eh",
+     "t": 0.045,
+     "d": 0.325
+    },
+    {
+     "w": "kalian",
+     "t": 0.636,
+     "d": 0.384
+    },
+    {
+     "w": "lihat",
+     "t": 1.019,
+     "d": 0.305
+    },
+    {
+     "w": "jam",
+     "t": 1.325,
+     "d": 0.354
+    },
+    {
+     "w": "Sebentar",
+     "t": 2.328,
+     "d": 0.453
+    },
+    {
+     "w": "lagi",
+     "t": 2.78,
+     "d": 0.374
+    },
+    {
+     "w": "jam",
+     "t": 3.154,
+     "d": 0.226
+    },
+    {
+     "w": "dua",
+     "t": 3.381,
+     "d": 0.226
+    },
+    {
+     "w": "belas",
+     "t": 3.607,
+     "d": 0.512
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "who": "Acil",
+   "text": "Wah, akhirnya! Selamat tinggal tahun lama, semoga tahun baru kita lebih sejahtera!",
+   "file": "vo/l07.wav",
+   "dur": 4.76,
+   "rate": "+25%",
+   "pitch": "+16Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Wah",
+     "t": 0.045,
+     "d": 0.42
+    },
+    {
+     "w": "akhirnya",
+     "t": 0.615,
+     "d": 0.59
+    },
+    {
+     "w": "Selamat",
+     "t": 1.86,
+     "d": 0.34
+    },
+    {
+     "w": "tinggal",
+     "t": 2.2,
+     "d": 0.2
+    },
+    {
+     "w": "tahun",
+     "t": 2.4,
+     "d": 0.2
+    },
+    {
+     "w": "lama",
+     "t": 2.6,
+     "d": 0.39
+    },
+    {
+     "w": "semoga",
+     "t": 3.21,
+     "d": 0.29
+    },
+    {
+     "w": "tahun",
+     "t": 3.5,
+     "d": 0.19
+    },
+    {
+     "w": "baru",
+     "t": 3.69,
+     "d": 0.15
+    },
+    {
+     "w": "kita",
+     "t": 3.84,
+     "d": 0.17
+    },
+    {
+     "w": "lebih",
+     "t": 4.01,
+     "d": 0.15
+    },
+    {
+     "w": "sejahtera",
+     "t": 4.16,
+     "d": 0.53
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "who": "Bagus",
+   "text": "Aamiin! Semoga tahun depan gaji naik, bonus banyak, dan libur panjang!",
+   "file": "vo/l08.wav",
+   "dur": 4.663,
+   "rate": "+16%",
+   "pitch": "-14Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Aamiin",
+     "t": 0.045,
+     "d": 0.56
+    },
+    {
+     "w": "Semoga",
+     "t": 1.317,
+     "d": 0.323
+    },
+    {
+     "w": "tahun",
+     "t": 1.64,
+     "d": 0.215
+    },
+    {
+     "w": "depan",
+     "t": 1.856,
+     "d": 0.194
+    },
+    {
+     "w": "gaji",
+     "t": 2.05,
+     "d": 0.215
+    },
+    {
+     "w": "naik",
+     "t": 2.265,
+     "d": 0.388
+    },
+    {
+     "w": "bonus",
+     "t": 2.858,
+     "d": 0.28
+    },
+    {
+     "w": "banyak",
+     "t": 3.138,
+     "d": 0.42
+    },
+    {
+     "w": "dan",
+     "t": 3.72,
+     "d": 0.162
+    },
+    {
+     "w": "libur",
+     "t": 3.882,
+     "d": 0.205
+    },
+    {
+     "w": "panjang",
+     "t": 4.086,
+     "d": 0.506
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "who": "Neng",
+   "text": "Aamiin paling keras!",
+   "file": "vo/l09.wav",
+   "dur": 1.326,
+   "rate": "+27%",
+   "pitch": "+3Hz",
+   "voice": "id-ID-GadisNeural",
+   "words": [
+    {
+     "w": "Aamiin",
+     "t": 0.045,
+     "d": 0.354
+    },
+    {
+     "w": "paling",
+     "t": 0.399,
+     "d": 0.315
+    },
+    {
+     "w": "keras",
+     "t": 0.714,
+     "d": 0.541
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "who": "Acil",
+   "text": "Lho, ada pesan dari grup kerja!",
+   "file": "vo/l10.wav",
+   "dur": 1.735,
+   "rate": "+25%",
+   "pitch": "+16Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Lho",
+     "t": 0.045,
+     "d": 0.36
+    },
+    {
+     "w": "ada",
+     "t": 0.615,
+     "d": 0.16
+    },
+    {
+     "w": "pesan",
+     "t": 0.775,
+     "d": 0.21
+    },
+    {
+     "w": "dari",
+     "t": 0.985,
+     "d": 0.12
+    },
+    {
+     "w": "grup",
+     "t": 1.105,
+     "d": 0.15
+    },
+    {
+     "w": "kerja",
+     "t": 1.255,
+     "d": 0.41
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "who": "Neng",
+   "text": "Apa katanya, Cil?",
+   "file": "vo/l11.wav",
+   "dur": 1.641,
+   "rate": "+27%",
+   "pitch": "+3Hz",
+   "voice": "id-ID-GadisNeural",
+   "words": [
+    {
+     "w": "Apa",
+     "t": 0.045,
+     "d": 0.285
+    },
+    {
+     "w": "katanya",
+     "t": 0.33,
+     "d": 0.62
+    },
+    {
+     "w": "Cil",
+     "t": 1.187,
+     "d": 0.384
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "who": "Acil",
+   "text": "Besok tanggal satu, semua karyawan masuk jam enam pagi!",
+   "file": "vo/l12.wav",
+   "dur": 2.735,
+   "rate": "+25%",
+   "pitch": "+16Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Besok",
+     "t": 0.045,
+     "d": 0.29
+    },
+    {
+     "w": "tanggal",
+     "t": 0.335,
+     "d": 0.2
+    },
+    {
+     "w": "satu",
+     "t": 0.535,
+     "d": 0.45
+    },
+    {
+     "w": "semua",
+     "t": 1.215,
+     "d": 0.25
+    },
+    {
+     "w": "karyawan",
+     "t": 1.465,
+     "d": 0.31
+    },
+    {
+     "w": "masuk",
+     "t": 1.775,
+     "d": 0.21
+    },
+    {
+     "w": "jam",
+     "t": 1.985,
+     "d": 0.14
+    },
+    {
+     "w": "enam",
+     "t": 2.125,
+     "d": 0.15
+    },
+    {
+     "w": "pagi",
+     "t": 2.275,
+     "d": 0.39
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "who": "Bagus",
+   "text": "Berarti tahun baru kita dimulai dengan semangat baru!",
+   "file": "vo/l13.wav",
+   "dur": 2.389,
+   "rate": "+16%",
+   "pitch": "-14Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Berarti",
+     "t": 0.045,
+     "d": 0.345
+    },
+    {
+     "w": "tahun",
+     "t": 0.39,
+     "d": 0.226
+    },
+    {
+     "w": "baru",
+     "t": 0.616,
+     "d": 0.237
+    },
+    {
+     "w": "kita",
+     "t": 0.853,
+     "d": 0.237
+    },
+    {
+     "w": "dimulai",
+     "t": 1.09,
+     "d": 0.334
+    },
+    {
+     "w": "dengan",
+     "t": 1.424,
+     "d": 0.183
+    },
+    {
+     "w": "semangat",
+     "t": 1.607,
+     "d": 0.302
+    },
+    {
+     "w": "baru",
+     "t": 1.909,
+     "d": 0.409
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "who": "Neng",
+   "text": "Semangat apaan, Gus?!",
+   "file": "vo/l14.wav",
+   "dur": 1.926,
+   "rate": "+27%",
+   "pitch": "+3Hz",
+   "voice": "id-ID-GadisNeural",
+   "words": [
+    {
+     "w": "Semangat",
+     "t": 0.045,
+     "d": 0.482
+    },
+    {
+     "w": "apaan",
+     "t": 0.527,
+     "d": 0.64
+    },
+    {
+     "w": "Gus",
+     "t": 1.423,
+     "d": 0.433
+    }
+   ]
+  },
+  {
+   "id": "l15",
+   "who": "Acil",
+   "text": "Semangat mencari lowongan kerja!",
+   "file": "vo/l15.wav",
+   "dur": 1.485,
+   "rate": "+25%",
+   "pitch": "+16Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Semangat",
+     "t": 0.045,
+     "d": 0.4
+    },
+    {
+     "w": "mencari",
+     "t": 0.445,
+     "d": 0.25
+    },
+    {
+     "w": "lowongan",
+     "t": 0.695,
+     "d": 0.27
+    },
+    {
+     "w": "kerja",
+     "t": 0.965,
+     "d": 0.45
+    }
+   ]
+  }
+ ],
+ "laughs": [
+  {
+   "id": "laugh_acil",
+   "who": "Acil",
+   "text": "Hahaha hahaha hahaha!",
+   "file": "vo/laugh_acil.wav",
+   "dur": 1.295,
+   "rate": "+25%",
+   "pitch": "+16Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Hahaha",
+     "t": 0.045,
+     "d": 0.4
+    },
+    {
+     "w": "hahaha",
+     "t": 0.445,
+     "d": 0.27
+    },
+    {
+     "w": "hahaha",
+     "t": 0.715,
+     "d": 0.51
+    }
+   ]
+  },
+  {
+   "id": "laugh_neng",
+   "who": "Neng",
+   "text": "Hahaha hahaha!",
+   "file": "vo/laugh_neng.wav",
+   "dur": 1.335,
+   "rate": "+27%",
+   "pitch": "+3Hz",
+   "voice": "id-ID-GadisNeural",
+   "words": [
+    {
+     "w": "Hahaha",
+     "t": 0.045,
+     "d": 0.551
+    },
+    {
+     "w": "hahaha",
+     "t": 0.596,
+     "d": 0.669
+    }
+   ]
+  },
+  {
+   "id": "laugh_bagus",
+   "who": "Bagus",
+   "text": "Hahaha hahaha hahaha!",
+   "file": "vo/laugh_bagus.wav",
+   "dur": 1.387,
+   "rate": "+16%",
+   "pitch": "-14Hz",
+   "voice": "id-ID-ArdiNeural",
+   "words": [
+    {
+     "w": "Hahaha",
+     "t": 0.045,
+     "d": 0.431
+    },
+    {
+     "w": "hahaha",
+     "t": 0.476,
+     "d": 0.291
+    },
+    {
+     "w": "hahaha",
+     "t": 0.767,
+     "d": 0.55
+    }
+   ]
+  }
+ ],
+ "vo_total": 45.233,
+ "measure": false
+}
