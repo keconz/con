@@ -236,7 +236,19 @@ def text_on_quad(ctx, text, A, B, D, color, alpha=1.0, family="Montserrat ExtraB
     """Teks pada parallelogram layar: A=ujung awal baseline atas, B=ujung akhir,
     D=titik bawah-kiri (arah turun glyph). Affine -> cukup untuk papan nama & plat."""
     A = np.asarray(A, float); B = np.asarray(B, float); D = np.asarray(D, float)
+    if not (np.isfinite(A).all() and np.isfinite(B).all() and np.isfinite(D).all()):
+        return
+    # quad terlalu kecil / terlalu besar -> lewati (hindari CAIRO_STATUS_FREETYPE_ERROR
+    # pada libfreetype baru: ukuran glyph setelah transform ekstrem)
+    uw, uh = math.hypot(B[0] - A[0], B[1] - A[1]), math.hypot(D[0] - A[0], D[1] - A[1])
+    if uh < 5.5 or uw < 5.5 or uh > 420.0 or uw > 2400.0:
+        return
     ctx.save()
+    fo = cairo.FontOptions()
+    fo.set_hint_style(cairo.HINT_STYLE_NONE)
+    fo.set_hint_metrics(cairo.HINT_METRICS_OFF)
+    fo.set_antialias(cairo.ANTIALIAS_GRAY)
+    ctx.set_font_options(fo)
     ctx.select_font_face(family, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
     ctx.set_font_size(100)
     e = ctx.text_extents(text)
