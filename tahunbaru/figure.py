@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""figure.py — rig stickman 2.5D (3 karakter), pose, ekspresi, koreografi."""
+"""figure.py — rig stickman 2D datar (3 karakter), pose, ekspresi, koreografi."""
 import math
 
 import cairocffi as cairo
@@ -252,14 +252,6 @@ def _limb(ctx, pts, w, col, hi, dirn, alpha=1.0, outline=OUTLINE, ow=6.5):
     for p in pts[1:]:
         ctx.line_to(*p)
     ctx.stroke()
-    # highlight tipis (offset ke arah cahaya: kiri-atas di layar)
-    set_col(ctx, hi, alpha * 0.55)
-    ctx.set_line_width(max(1.5, w * 0.28))
-    dx, dy = 1.3 * dirn, -1.7
-    ctx.move_to(pts[0][0] + dx, pts[0][1] + dy)
-    for p in pts[1:]:
-        ctx.line_to(p[0] + dx, p[1] + dy)
-    ctx.stroke()
     ctx.restore()
 
 
@@ -267,10 +259,8 @@ def draw_phone(ctx, x, y, ang, glow=1.0, screen=True):
     ctx.save()
     ctx.translate(x, y)
     ctx.rotate(ang)
-    # glow
-    radial(ctx, 0, 0, 2, 52, [(0, (0.45, 0.85, 1.0, 0.42 * glow)), (1, (0.45, 0.85, 1.0, 0.0))])
-    ctx.rectangle(-52, -52, 104, 104)
-    ctx.fill()
+    # glow datar (2D): lingkaran transparan, tanpa gradasi
+    circle(ctx, 0, 0, 46, rgb("#7FDFFF"), 0.20 * glow)
     fill_rrect(ctx, -15, -26, 30, 52, 6, rgb("#0C1222"))
     stroke_rrect(ctx, -15, -26, 30, 52, 6, rgb("#33415E"), 1.0, 2)
     if screen:
@@ -432,12 +422,12 @@ def draw_char(ctx, who, t, pose, env, opts=None):
     if alpha < 1.0:
         ctx.push_group()
 
-    # bayangan lantai (elips radial)
+    # bayangan lantai datar (elips solid, 2D)
     ctx.save()
-    ctx.translate(0, 6)
-    ctx.scale(1.0, 0.24)
-    radial(ctx, 0, 0, 4, 108, [(0, (0.02, 0.03, 0.08, 0.50)), (0.55, (0.02, 0.03, 0.08, 0.28)), (1, (0.02, 0.03, 0.08, 0.0))])
-    ctx.arc(0, 0, 110, 0, 2 * math.pi)
+    ctx.translate(0, 8)
+    ctx.scale(1.0, 0.22)
+    ctx.new_sub_path(); ctx.arc(0, 0, 96, 0, 2 * math.pi)
+    set_col(ctx, rgb("#060A16"), 0.30)
     ctx.fill()
     ctx.restore()
 
@@ -460,11 +450,11 @@ def draw_char(ctx, who, t, pose, env, opts=None):
     main, dark, light = ch["main"], ch["dark"], ch["light"]
 
     # kaki jauh
-    _limb(ctx, [hip, kL, fL], 15, shade(dark, 0.85, 1), light, dirn)
-    _limb(ctx, [(fL[0] - 6, fL[1] - 1), (fL[0] + 14, fL[1] - 2)], 13, shade(dark, 0.7, 1), light, dirn)
+    _limb(ctx, [hip, kL, fL], 15, dark, light, dirn)
+    _limb(ctx, [(fL[0] - 6, fL[1] - 1), (fL[0] + 14, fL[1] - 2)], 13, dark, light, dirn)
     # tangan jauh
-    _limb(ctx, [sh, eL, hL], 13, shade(dark, 0.92, 1), light, dirn)
-    circle(ctx, hL[0], hL[1], 9.5, shade(dark, 0.92), 1)
+    _limb(ctx, [sh, eL, hL], 13, dark, light, dirn)
+    circle(ctx, hL[0], hL[1], 9.5, dark, 1)
     ring(ctx, hL[0], hL[1], 9.5, OUTLINE, 1, 5.0)
 
     # torso (baju) + outline
@@ -474,26 +464,22 @@ def draw_char(ctx, who, t, pose, env, opts=None):
     ctx.move_to(*hip); ctx.line_to(*neck); ctx.stroke()
     set_col(ctx, main); ctx.set_line_width(21)
     ctx.move_to(*hip); ctx.line_to(*neck); ctx.stroke()
-    set_col(ctx, light, 0.5); ctx.set_line_width(5.5)
-    ctx.move_to(hip[0] + 1.2 * dirn, hip[1] - 2); ctx.line_to(neck[0] + 1.2 * dirn, neck[1] - 2); ctx.stroke()
     ctx.restore()
 
-    # apron / celemek toko (2.5D: bidang datar dengan bayangan)
+    # apron / celemek toko (2D datar: satu warna solid + outline)
     ax, ay = hip[0] + 4 * tv[0], hip[1] + 4 * tv[1]
     ctx.save()
     ctx.translate(ax, ay)
     ctx.rotate(th)
-    fill_rrect(ctx, -21, -8, 42, 62, 10, dark)
+    fill_rrect(ctx, -21, -8, 42, 62, 10, light)
     stroke_rrect(ctx, -21, -8, 42, 62, 10, OUTLINE, 1, 5.5)
-    fill_rrect(ctx, -15, -2, 30, 48, 7, main)
-    fill_rrect(ctx, -15, -2, 30, 16, 7, light, 0.35)
-    # saku + garis
-    stroke_rrect(ctx, -9, 18, 18, 15, 4, rgb("#FFFFFF"), 0.75, 2.5)
+    # saku + garis (datar, tanpa bayangan)
+    stroke_rrect(ctx, -9, 18, 18, 15, 4, dark, 0.85, 2.5)
     ctx.restore()
 
     # kaki dekat
     _limb(ctx, [hip, kR, fR], 15, dark, light, dirn)
-    _limb(ctx, [(fR[0] - 6, fR[1] - 1), (fR[0] + 15, fR[1] - 2)], 13, shade(main, 0.78, 1), light, dirn)
+    _limb(ctx, [(fR[0] - 6, fR[1] - 1), (fR[0] + 15, fR[1] - 2)], 13, main, light, dirn)
 
     # kepala
     hx, hy = head
@@ -509,22 +495,14 @@ def draw_char(ctx, who, t, pose, env, opts=None):
         ctx.move_to(px0, py0); ctx.curve_to(hx - 58, hy + 4, px1, py1 - 8, px2, py2); ctx.stroke()
         set_col(ctx, ch["hair"]); ctx.set_line_width(18)
         ctx.move_to(px0, py0); ctx.curve_to(hx - 58, hy + 4, px1, py1 - 8, px2, py2); ctx.stroke()
-        set_col(ctx, rgb("#F43F5E")); ctx.set_line_width(9)
-        ctx.move_to(hx - 44, hy - 24); ctx.line_to(hx - 32, hy - 6); ctx.stroke()
-        set_col(ctx, rgb("#FF8FA3")); ctx.set_line_width(3.5)
+        set_col(ctx, rgb("#FF4D79")); ctx.set_line_width(9)
         ctx.move_to(hx - 44, hy - 24); ctx.line_to(hx - 32, hy - 6); ctx.stroke()
         ctx.restore()
 
-    # bola kepala dengan outline + gradient + highlight (rambut digambar sesudahnya)
+    # kepala 2D datar: satu warna solid + outline (rambut digambar sesudahnya)
     ctx.save()
     ctx.new_sub_path(); ctx.arc(hx, hy, hr + 5.5, 0, 2 * math.pi); set_col(ctx, OUTLINE); ctx.fill()
-    radial(ctx, hx - 12, hy - 13, 2, hr * 1.55, [(0, SKIN_L), (0.55, SKIN_M), (1, SKIN_D)])
-    ctx.new_sub_path(); ctx.arc(hx, hy, hr, 0, 2 * math.pi); ctx.fill()
-    # rim light warna karakter (2.5D volume, tipis)
-    ctx.save(); ctx.new_sub_path(); ctx.arc(hx, hy, hr - 2.5, 0, 2 * math.pi); ctx.clip()
-    linear(ctx, hx - hr, hy + hr, hx + hr * 0.1, hy - hr * 0.2, [(0, (main[0], main[1], main[2], 0.0)), (1, (main[0], main[1], main[2], 0.17))])
-    ctx.paint()
-    ctx.restore()
+    ctx.new_sub_path(); ctx.arc(hx, hy, hr, 0, 2 * math.pi); set_col(ctx, SKIN_L); ctx.fill()
     ctx.restore()
 
     # rambut dasar / topi
@@ -576,9 +554,6 @@ def draw_char(ctx, who, t, pose, env, opts=None):
         ctx.close_path()
         set_col(ctx, rgb("#FF8A2A")); ctx.fill_preserve()
         set_col(ctx, OUTLINE); ctx.set_line_width(5.5); ctx.stroke()
-        # panel terang di atas
-        ctx.save(); ctx.move_to(-34, -30); ctx.curve_to(-36, -54, -18, -62, 0, -62); ctx.curve_to(18, -62, 36, -54, 34, -30); ctx.close_path()
-        set_col(ctx, rgb("#FFB35C")); ctx.fill(); ctx.restore()
         # visor ke depan
         ctx.move_to(4, -22); ctx.curve_to(38, -28, 64, -24, 76, -11); ctx.curve_to(60, -2, 30, 0, 2, -6); ctx.close_path()
         set_col(ctx, rgb("#E06A12")); ctx.fill_preserve()

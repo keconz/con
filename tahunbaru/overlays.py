@@ -574,7 +574,7 @@ def draw_tamat(ctx, t, tl):
         ctx.save()
         ctx.translate(360, 408)
         fill_rrect(ctx, -210, -22, 420, 44, 22, rgb("#0A0F1F"), 0.72 * al3)
-        draw_text(ctx, "ANIMASI STICKMAN 2.5D  •  KARYA CON", 0, 0, 20, FONT_BODY, "bold", color=rgb("#CFE0FF"), alpha=al3, letter_space=1.4)
+        draw_text(ctx, "ANIMASI STICKMAN 2D  •  KARYA CON", 0, 0, 20, FONT_BODY, "bold", color=rgb("#CFE0FF"), alpha=al3, letter_space=1.4)
         ctx.restore()
     # fade to black di ujung
     kf = seg(t, tl["total"] - 0.42, tl["total"] - 0.02)
