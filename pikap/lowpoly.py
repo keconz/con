@@ -234,14 +234,17 @@ def glow(ctx, cam, pos, color, r_world, alpha=0.6, sx=1.0, sy=1.0, core=0.0):
 def text_on_quad(ctx, text, A, B, D, color, alpha=1.0, family="Montserrat ExtraBold",
                  fill=0.88, shadow=None, shadow_a=0.5):
     """Teks pada parallelogram layar: A=ujung awal baseline atas, B=ujung akhir,
-    D=titik bawah-kiri (arah turun glyph). Affine -> cukup untuk papan nama & plat."""
+    D=titik bawah-kiri (arah turun glyph). Affine -> cukup untuk papan nama & plat.
+
+    Glyph DIRASTER di permukaan A8 terpisah (CTM identitas) lalu di-mask ke layar
+    dengan transform affine. show_text langsung di bawah transform rotasi/skala
+    ekstrem memicu CAIRO_STATUS_FREETYPE_ERROR di libcairo/libfreetype baru (runner)."""
     A = np.asarray(A, float); B = np.asarray(B, float); D = np.asarray(D, float)
     if not (np.isfinite(A).all() and np.isfinite(B).all() and np.isfinite(D).all()):
         return
-    # quad terlalu kecil / terlalu besar -> lewati (hindari CAIRO_STATUS_FREETYPE_ERROR
-    # pada libfreetype baru: ukuran glyph setelah transform ekstrem)
-    uw, uh = math.hypot(B[0] - A[0], B[1] - A[1]), math.hypot(D[0] - A[0], D[1] - A[1])
-    if uh < 5.5 or uw < 5.5 or uh > 420.0 or uw > 2400.0:
+    ux, uy = (B[0] - A[0]), (B[1] - A[1])
+    vx, vy = (D[0] - A[0]), (D[1] - A[1])
+    if abs(ux) + abs(uy) < 5.5 or abs(vx) + abs(vy) < 5.5:
         return
     ctx.save()
     fo = cairo.FontOptions()
@@ -253,20 +256,36 @@ def text_on_quad(ctx, text, A, B, D, color, alpha=1.0, family="Montserrat ExtraB
     ctx.set_font_size(100)
     e = ctx.text_extents(text)
     tw, th = max(e[4], 1e-3), max(e[3], 1e-3)
-    ux, uy = (B[0] - A[0]), (B[1] - A[1])
-    vx, vy = (D[0] - A[0]), (D[1] - A[1])
-    sx, sy = fill, fill * 0.86
-    ctx.transform(cairo.Matrix((ux * sx) / tw, (uy * sx) / tw, (vx * sy) / th, (vy * sy) / th, A[0], A[1]))
-    ox = (tw * (1 - sx) / 2.0) / sx - e[0]
-    oy = (th * (1 - sy) / 2.0) / sy - e[1]
-    if shadow is not None:
-        ctx.move_to(ox + 0.04 * tw, oy + 0.08 * th)
-        ctx.set_source_rgba(shadow[0], shadow[1], shadow[2], shadow_a * alpha)
-        ctx.show_text(text)
-    ctx.move_to(ox, oy)
-    ctx.set_source_rgba(color[0], color[1], color[2], alpha)
-    ctx.show_text(text)
+    pad = 3
+    mw, mh = int(tw + 2 * pad) + 2, int(th + 2 * pad) + 2
+    if mw > 6000 or mh > 600:
+        ctx.restore()
+        return
+    mask = cairo.ImageSurface(cairo.FORMAT_A8, mw, mh)
+    mc = cairo.Context(mask)
+    mc.select_font_face(family, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+    mc.set_font_size(100)
+    mc.set_source_rgba(0, 0, 0, 1)
+    mc.move_to(pad - e[0], pad - e[1])
+    mc.show_text(text)
+    mask.flush()
     ctx.restore()
+
+    sx, sy = fill, fill * 0.86
+    ox, oy = ux * (1 - sx) / 2.0, vx * (1 - sy) / 2.0
+    p0x, p0y = A[0] + ox, A[1] + oy
+    m = cairo.Matrix((ux * sx) / tw, (uy * sx) / tw, (vx * sy) / th, (vy * sy) / th, p0x, p0y)
+
+    def put(col, a, dx=0.0, dy=0.0):
+        ctx.save()
+        ctx.transform(m)
+        ctx.set_source_rgba(col[0], col[1], col[2], a * alpha)
+        ctx.mask_surface(mask, -pad - dx, -pad - dy)
+        ctx.restore()
+
+    if shadow is not None:
+        put(shadow, shadow_a, 4.0, 8.0)
+    put(color, 1.0)
 
 
 def quad_x(cam, x, y0, y1, z0, z1):
